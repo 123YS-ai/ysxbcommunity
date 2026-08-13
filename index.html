@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BomBeL x YSlodziak Community</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050817;color:#f4f6ff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 15% 20%,#24208b55,transparent 28%),radial-gradient(circle at 82% 18%,#3b168e55,transparent 30%),linear-gradient(135deg,#030612,#080b20 55%,#050817)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.35;background-image:linear-gradient(#151d49 1px,transparent 1px),linear-gradient(90deg,#151d49 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.top{height:78px;position:sticky;top:0;z-index:20;display:flex;align-items:center;padding:0 5%;gap:28px;background:#050714e8;border-bottom:1px solid #252d61;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;white-space:nowrap}.cat{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#8b5cff,#4d8dff);font-size:25px;box-shadow:0 0 28px #704cff66}.brand span{color:#87a8ff}
+.nav{display:flex;gap:4px;margin:auto}.nav a{color:#aeb7d7;text-decoration:none;font-size:13px;padding:12px 14px;border-radius:9px}.nav a:hover,.nav a.on{color:#fff;background:#182052;box-shadow:inset 0 0 0 1px #3a4894}
+.discord{color:#fff;text-decoration:none;background:linear-gradient(135deg,#566bff,#7338ff);padding:12px 17px;border-radius:10px;font-size:13px;font-weight:800;border:1px solid #7182ff;box-shadow:0 0 28px #5d4fff40}
+.wrap{max-width:1400px;margin:auto;padding:0 5%}.hero{min-height:430px;display:grid;grid-template-columns:1.15fr .85fr 315px;gap:22px;align-items:center}.copy{padding:50px 0}.label{font-size:11px;letter-spacing:2px;color:#a781ff;font-weight:900;margin-bottom:14px}.copy h1{font-size:51px;line-height:1.02;letter-spacing:-2.8px;margin:0 0 18px}.gradient{background:linear-gradient(90deg,#a273ff,#58b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.copy p{color:#a0aacb;font-size:14px;line-height:1.8;max-width:590px}.buttons{display:flex;gap:10px;margin-top:25px}.btn{padding:14px 18px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:800}.primary{color:#fff;background:linear-gradient(135deg,#596cff,#773cff);box-shadow:0 0 30px #654fff50}.secondary{color:#cfd6f5;border:1px solid #34427d;background:#080d20}
+.art{height:330px;position:relative;display:grid;place-items:center}.glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#6947ff33;filter:blur(35px)}.block{width:135px;height:135px;transform:rotate(18deg);border-radius:25px;background:linear-gradient(135deg,#5e43e8,#9d55ff 50%,#4c8fff);box-shadow:0 0 35px #6d4cff,0 0 90px #4a7dff77;position:relative}.block:before,.block:after{content:"";position:absolute;background:#78a5ff77}.block:before{width:90px;height:18px;top:25px;left:22px;transform:skewY(-25deg)}.block:after{width:18px;height:88px;right:18px;top:32px;transform:skewY(25deg)}.cube{position:absolute;color:#9c7bff;font-size:42px;text-shadow:0 0 25px #865cff}.c1{left:9%;top:45px}.c2{right:8%;top:80px}.c3{left:25%;bottom:40px;font-size:25px}
+.community{padding:25px;border:1px solid #303d83;border-radius:14px;background:linear-gradient(145deg,#0d1435e8,#080d20e8);box-shadow:0 20px 60px #0008}.community h3{font-size:18px;margin:10px 0}.community p{font-size:13px;color:#a1aac8;line-height:1.7}.bigdisc{display:block;text-align:center;background:linear-gradient(135deg,#5b66ff,#723bff);color:white;text-decoration:none;padding:13px;border-radius:8px;font-size:13px;font-weight:800;margin:20px 0}.url{text-align:center;color:#8d7cff;font-size:12px}
+.rank-head{display:flex;justify-content:space-between;align-items:end;margin:8px 0 18px}.rank-head h2{font-size:27px;margin:4px 0}.rank-head p{font-size:12px;color:#7e88aa;margin:0}.sort{background:#080d20;border:1px solid #2d396e;color:#cfd6ef;border-radius:8px;padding:11px 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{border:1px solid #29366d;border-radius:13px;overflow:hidden;background:linear-gradient(180deg,#111a3a,#080d1d);box-shadow:0 15px 45px #0007;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#6c78df}.cover{height:145px;position:relative;background:radial-gradient(circle at 65% 30%,#6938aa,#142657 45%,#081022);overflow:hidden}.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 30%,#251b66 31%,transparent 50%),radial-gradient(circle at 25% 75%,#5b42ff66,transparent 25%)}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#080d1d)}.rank{position:absolute;z-index:2;top:10px;left:10px;background:#151f52;border:1px solid #596cc3;border-radius:7px;padding:6px 9px;font-weight:900;font-size:11px}.down{position:absolute;z-index:2;top:10px;right:10px;background:#202963;border-radius:7px;padding:6px 8px;font-size:10px}.body{padding:14px}.title{display:flex;gap:10px;align-items:center;margin-top:-39px;position:relative;z-index:3}.logo{width:49px;height:49px;border-radius:10px;background:linear-gradient(145deg,#1b2652,#11172f);border:1px solid #5264aa;display:grid;place-items:center;font-size:24px}.title h3{font-size:15px;margin:0}.title small{color:#7f8bad;font-size:10px}.desc{height:50px;overflow:hidden;color:#929cbb;font-size:11px;line-height:1.65;margin:12px 0}.meta{border-top:1px solid #222c54;padding-top:10px;display:flex;gap:9px;color:#aeb7d3;font-size:10px}.star{margin-left:auto;color:#ffd05a}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 55px;border:1px solid #302f79;border-radius:13px;background:#080d20;overflow:hidden}.benefits div{padding:20px;border-right:1px solid #242c58}.benefits div:last-child{border:0}.benefits b{display:block;color:#a57cff;font-size:12px;margin-bottom:7px}.benefits span{font-size:10px;color:#7782a4;line-height:1.5}
+footer{border-top:1px solid #1d2448;padding:25px 5%;display:flex;justify-content:space-between;color:#65708e;font-size:11px;background:#03050d}.footbrand{color:#e7eaff;font-weight:800}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:#02040bcc;backdrop-filter:blur(8px)}
+.modal.open{display:grid}.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#10183a,#080d20);border:1px solid #4a5bb0;border-radius:16px;box-shadow:0 30px 100px #000c;padding:25px;position:relative}.modal-close{position:absolute;right:15px;top:15px;width:34px;height:34px;border-radius:9px;border:1px solid #303d70;background:#0a1028;color:#cfd6ef;cursor:pointer;font-size:18px}.modal-cover{height:180px;border-radius:12px;margin-bottom:18px;background:radial-gradient(circle at 65% 30%,#6938aa,#142657 45%,#081022);position:relative;overflow:hidden}.modal-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 30%,#251b66 31%,transparent 50%),radial-gradient(circle at 25% 75%,#5b42ff66,transparent 25%)}.modal-logo{position:absolute;z-index:2;left:18px;bottom:18px;width:58px;height:58px;border-radius:12px;background:#11172f;border:1px solid #5264aa;display:grid;place-items:center;font-size:27px;overflow:hidden}.modal-logo img{width:100%;height:100%;object-fit:cover}.modal-box h2{margin:0 0 5px;font-size:25px}.modal-author{color:#7f8bad;font-size:11px}.modal-desc{color:#aeb7d3;font-size:13px;line-height:1.75;margin:18px 0}.download-btn{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:9px;background:linear-gradient(135deg,#596cff,#773cff);color:#fff;font-size:13px;font-weight:800;border:1px solid #7182ff}.empty{grid-column:1/-1;padding:55px 20px;text-align:center;border:1px dashed #303d70;border-radius:13px;background:#080d20;color:#7f8bad}.empty b{display:block;color:#cfd6ef;font-size:16px;margin-bottom:8px}
+@media(max-width:1100px){.hero{grid-template-columns:1fr 315px}.art{display:none}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.top{height:auto;flex-wrap:wrap;padding:12px 4%}.nav{order:3;width:100%;overflow:auto}.nav a{white-space:nowrap}.discord{margin-left:auto}.hero{grid-template-columns:1fr}.copy h1{font-size:40px}.buttons{flex-direction:column}.grid,.benefits{grid-template-columns:1fr}.benefits div{border-right:0;border-bottom:1px solid #242c58}.rank-head{flex-direction:column;align-items:start;gap:10px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><span class="cat">🐱</span>BomBeL x <span>YSlodziak</span> Community</a>
+  <nav class="nav">
+    <a class="on" href="#">⌂ Strona Główna</a><a href="#packs">▣ Texturepacki</a><a href="#community">♧ Społeczność</a><a href="#ranking">♛ Ranking</a><a href="panel.html">⚙ Panel</a>
+  </nav>
+  <a class="discord" href="https://discord.gg/U6umQtBDH" target="_blank">💬 Nasz Discord ↗</a>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="copy">
+    <div class="label">✦ WITAJ W NASZEJ SPOŁECZNOŚCI</div>
+    <h1>Odkryj najlepsze<br><span class="gradient">Texturepacki Minecraft!</span></h1>
+    <p>Znajdziesz tutaj najciekawsze i najbardziej unikalne texturepacki, które odmienią Twoje wrażenia z gry! Pobieraj, oceniaj i dziel się swoimi ulubionymi paczkami z innymi graczami.</p>
+    <div class="buttons"><a class="btn primary" href="#packs">▣ Przeglądaj Texturepacki</a><a class="btn secondary" href="https://discord.gg/U6umQtBDH" target="_blank">♧ Dołącz do społeczności</a></div>
+  </div>
+  <div class="art"><div class="glow"></div><div class="cube c1">◆</div><div class="cube c2">◆</div><div class="cube c3">◆</div><div class="block"></div></div>
+  <aside class="community" id="community"><div style="font-size:26px">◉</div><h3>Dołącz do naszej społeczności!</h3><p>Wpadnij na naszego Discorda i bądź na bieżąco z nowościami, konkursami i wydarzeniami!</p><a class="bigdisc" href="https://discord.gg/U6umQtBDH" target="_blank">💬 Dołącz na Discorda</a><div class="url">discord.gg/U6umQtBDH ↗</div></aside>
+</section>
+<section id="ranking" class="rank-head"><div><div class="label">🏆 POPULARNOŚĆ</div><h2>Ranking – <span class="gradient">Najbardziej pobierane</span></h2><p>Sprawdź texturepacki, które cieszą się największą popularnością wśród graczy!</p></div><button class="sort" onclick="sortCards()">↕ Najwięcej pobrań</button></section>
+<section id="packs" class="grid"></section>
+<section class="benefits"><div><b>◇ Wysoka jakość</b><span>Każdy texturepack jest dokładnie opisany i zaprezentowany.</span></div><div><b>♢ Łatwe dodawanie</b><span>Panel pozwala szybko dodawać nowe paczki do galerii.</span></div><div><b>⚡ Regularne aktualizacje</b><span>Nowe texturepacki mogą pojawiać się regularnie.</span></div><div><b>♧ Aktywna społeczność</b><span>Dołącz do innych graczy i dziel się swoimi paczkami.</span></div></section>
+</main>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePack()" aria-label="Zamknij">×</button>
+    <div class="modal-cover"><div id="modalLogo" class="modal-logo">🐱</div></div>
+    <h2 id="modalTitle"></h2>
+    <div id="modalAuthor" class="modal-author"></div>
+    <div id="modalDesc" class="modal-desc"></div>
+    <a id="downloadBtn" class="download-btn" href="#" rel="noopener">⇩ Pobierz</a>
+  </div>
+</div>
+<footer><div class="footbrand">🐱 BomBeL x YSlodziak Community</div><div>© 2026 Community. Wszelkie prawa zastrzeżone.</div></footer>
+<script>
+const key="bmy_added";
+const DB_NAME="bmy_downloads";
+const DB_STORE="files";
+let currentObjectUrl="";
+
+function getPacks(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return[]}}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]||c))}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(DB_STORE))r.result.createObjectStore(DB_STORE)};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function getFile(id){try{const db=await openDB();return await new Promise((resolve,reject)=>{const r=db.transaction(DB_STORE,"readonly").objectStore(DB_STORE).get(String(id));r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}catch(e){return null}}
+function formatDownloads(n){n=Number(n)||0;if(n>=1000000)return (n/1000000).toFixed(1).replace(".0","")+"m";if(n>=1000)return (n/1000).toFixed(1).replace(".0","")+"k";return n}
+function render(){
+ const grid=document.getElementById("packs"), a=[...getPacks()].sort((x,y)=>(Number(y.downloads)||0)-(Number(x.downloads)||0));
+ if(!a.length){grid.innerHTML='<div class="empty"><b>Brak texturepacków</b>Dodaj pierwszą paczkę przez <a href="panel.html" style="color:#9c8aff">Panel administratora</a>.</div>';return}
+ grid.innerHTML=a.map((p,i)=>`<article class="card" onclick="openPack(${i})" role="button" tabindex="0" aria-label="Otwórz ${escapeHtml(p.name)}"><div class="cover"><span class="rank">#${i+1}</span><span class="down">⇩ ${escapeHtml(formatDownloads(p.downloads))}</span></div><div class="body"><div class="title"><div class="logo">${p.logo?`<img src="${escapeHtml(p.logo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`:"🐱"}</div><div><h3>${escapeHtml(p.name)}</h3><small>Autor: ${escapeHtml(p.author)}</small></div></div><div class="desc">${escapeHtml(p.desc||"Brak opisu.")}</div><div class="meta"><span>${escapeHtml(p.type||"Minecraft")}</span><span>⇩ ${escapeHtml(formatDownloads(p.downloads))}</span><span class="star">★ 5.0</span></div></div></article>`).join("");
+ grid.querySelectorAll(".card").forEach((card,i)=>card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPack(i)}}));
+}
+function sortCards(){render()}
+async function openPack(i){
+ const p=[...getPacks()].sort((x,y)=>(Number(y.downloads)||0)-(Number(x.downloads)||0))[i]; if(!p)return;
+ document.getElementById("modalTitle").textContent=p.name;document.getElementById("modalAuthor").textContent="Autor: "+(p.author||"Nieznany");document.getElementById("modalDesc").textContent=p.desc||"Brak opisu.";
+ const logo=document.getElementById("modalLogo");logo.innerHTML=p.logo?`<img src="${escapeHtml(p.logo)}" alt="">`:"🐱";
+ const btn=document.getElementById("downloadBtn");
+ if(currentObjectUrl){URL.revokeObjectURL(currentObjectUrl);currentObjectUrl=""}
+ btn.removeAttribute("download");btn.href="#";btn.style.opacity=".45";btn.style.pointerEvents="none";btn.textContent="⇩ Pobierz";
+ const file=await getFile(p.id);
+ if(file){currentObjectUrl=URL.createObjectURL(file);btn.href=currentObjectUrl;btn.download=p.fileName||"texturepack.zip";btn.style.opacity="1";btn.style.pointerEvents="auto";}
+ else if(p.url){btn.href=p.url;btn.style.opacity="1";btn.style.pointerEvents="auto";if(p.fileName)btn.download=p.fileName;}
+ document.getElementById("modal").classList.add("open");
+}
+function closePack(){document.getElementById("modal").classList.remove("open")}
+document.addEventListener("DOMContentLoaded",()=>{render();document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closePack()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closePack()})});
+</script>
+</body></html>
