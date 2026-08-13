@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel — BomBeL x YSlodziak</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050817;color:#f5f6ff;font-family:Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 10%,#24208b55,transparent 30%),radial-gradient(circle at 80% 10%,#3b168e55,transparent 30%),linear-gradient(135deg,#030612,#080b20 55%,#050817)}.wrap{max-width:950px;margin:50px auto;padding:25px}.box{background:#0b1028;border:1px solid #303d83;border-radius:16px;padding:30px;box-shadow:0 20px 60px #0008}h1{font-size:34px}.grad{color:#8e78ff}label{display:block;color:#aeb7d7;font-size:12px;font-weight:bold;margin:15px 0}input,textarea,select{width:100%;margin-top:7px;padding:13px;border-radius:8px;border:1px solid #303d70;background:#070c1f;color:white;box-sizing:border-box}textarea{min-height:120px;resize:vertical}.btn{margin-top:15px;padding:13px 20px;border:0;border-radius:8px;background:linear-gradient(135deg,#596cff,#773cff);color:white;font-weight:bold;cursor:pointer}.back{color:#9c8aff;text-decoration:none}.error{color:#ff6e8d;font-size:12px;margin-top:10px}.note{color:#7580a3;font-size:11px;line-height:1.6}.hidden{display:none}.row{padding:14px;background:#080d20;border:1px solid #252f61;border-radius:10px;margin:8px 0;min-height:58px}.row small{display:block;color:#7f8bad;line-height:1.5;margin-top:5px;padding-right:70px}.del{float:right;background:#351426;color:#ff7894;border:0;padding:7px;border-radius:6px;cursor:pointer}.help{padding:12px 14px;border:1px solid #283668;border-radius:9px;background:#080d20;color:#8993b2;font-size:11px;line-height:1.6}.success{color:#7fe0a2}.preview{width:58px;height:58px;border-radius:10px;object-fit:cover;float:left;margin-right:12px;border:1px solid #5264aa}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.logout{margin-top:15px;color:#9c8aff;background:none;border:0;padding:0;cursor:pointer}.required{color:#a781ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Wróć na stronę</a>
+
+<div id="login" class="box">
+  <h1>Panel <span class="grad">administratora</span></h1>
+  <p>Dodawaj i usuwaj texturepacki. Tylko osoby z hasłem mają dostęp do panelu.</p>
+  <input id="pass" type="password" placeholder="Hasło" autocomplete="current-password">
+  <button class="btn" onclick="login()">Zaloguj</button>
+  <div id="err" class="error"></div>
+</div>
+
+<div id="admin" class="box hidden">
+  <h1>Dodaj <span class="grad">Texturepack</span></h1>
+  <div class="help">Dodaj paczkę na dwa sposoby: <b>wyślij plik ZIP</b> (polecane — wtedy przycisk „Pobierz” pobierze plik bezpośrednio) albo podaj bezpośredni link do pliku. Logo jest opcjonalne.</div>
+
+  <label>Nazwa <span class="required">*</span><input id="name" maxlength="80" placeholder="np. RedLight"></label>
+  <label>Autor <span class="required">*</span><input id="author" maxlength="60" placeholder="np. BomBeL"></label>
+  <label>Opis <span class="required">*</span><textarea id="desc" maxlength="500" placeholder="Krótki opis texturepacka..."></textarea></label>
+  <label>Liczba pobrań<input id="downloads" type="number" min="0" value="0"></label>
+  <label>Typ / rozdzielczość<input id="type" maxlength="50" value="16x • PvP"></label>
+  <label>Plik texturepack (.zip) <span class="required">*</span><input id="packFile" type="file" accept=".zip,application/zip,application/x-zip-compressed"></label>
+  <label>Albo bezpośredni link do pliku <input id="url" type="url" placeholder="https://.../texturepack.zip"></label>
+  <label>Logo / obrazek <input id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+
+  <div class="actions">
+    <button class="btn" onclick="add()">＋ Dodaj texturepack</button>
+    <span id="ok" class="note"></span>
+  </div>
+
+  <h2>Dodane texturepacki</h2>
+  <div id="list"></div>
+  <button class="logout" onclick="logout()">Wyloguj</button>
+</div>
+</div>
+
+<script>
+const key="bmy_added",DB_NAME="bmy_downloads",DB_STORE="files";
+const PASSWORD="BomBel123!";
+function get(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return[]}}
+function save(x){localStorage.setItem(key,JSON.stringify(x))}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(DB_STORE))r.result.createObjectStore(DB_STORE)};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function putFile(id,file){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(DB_STORE,"readwrite").objectStore(DB_STORE).put(file,String(id));r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+async function deleteFile(id){try{const db=await openDB();db.transaction(DB_STORE,"readwrite").objectStore(DB_STORE).delete(String(id))}catch(e){}}
+function login(){if(document.getElementById("pass").value===PASSWORD){sessionStorage.setItem("bmy_admin","1");showAdmin()}else document.getElementById("err").textContent="Nieprawidłowe hasło."}
+function showAdmin(){document.getElementById("login").classList.add("hidden");document.getElementById("admin").classList.remove("hidden");draw()}
+function logout(){sessionStorage.removeItem("bmy_admin");document.getElementById("admin").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("pass").value=""}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+async function add(){
+ const n=document.getElementById("name").value.trim(),a=document.getElementById("author").value.trim(),d=document.getElementById("desc").value.trim(),u=document.getElementById("url").value.trim(),file=document.getElementById("packFile").files[0],logoFile=document.getElementById("logo").files[0],ok=document.getElementById("ok");
+ if(!n||!a||!d||(!file&&!u)){ok.textContent="Podaj plik ZIP albo bezpośredni link do pliku.";ok.className="note error";return}
+ if(u){try{new URL(u)}catch(e){ok.textContent="Link do pobrania jest nieprawidłowy.";ok.className="note error";return}}
+ if(file && file.size>50*1024*1024){ok.textContent="Plik jest za duży. Maksymalny rozmiar to 50 MB.";ok.className="note error";return}
+ let logo="";
+ const finish=async()=>{const id=Date.now();const x=get();x.push({id,name:n,author:a,desc:d,downloads:Number(document.getElementById("downloads").value)||0,type:document.getElementById("type").value.trim()||"Minecraft",url:u,fileName:file?.name||"",logo});try{save(x);if(file)await putFile(id,file);["name","author","desc","url"].forEach(id=>document.getElementById(id).value="");document.getElementById("downloads").value=0;document.getElementById("logo").value="";document.getElementById("packFile").value="";ok.textContent="✓ Dodano texturepack. Przycisk „Pobierz” działa teraz z wgranym plikiem.";ok.className="note success";draw()}catch(e){ok.textContent="Nie udało się zapisać pliku w przeglądarce.";ok.className="note error"}};
+ if(logoFile){if(logoFile.size>700000){ok.textContent="Logo jest za duże (maks. 700 KB).";ok.className="note error";return}const r=new FileReader();r.onload=()=>{logo=r.result;finish()};r.readAsDataURL(logoFile)}else finish();
+}
+function draw(){const items=get();document.getElementById("list").innerHTML=items.length?items.map((x,i)=>`<div class="row">${x.logo?`<img class="preview" src="${esc(x.logo)}" alt="">`:""}<button class="del" onclick="del(${i})">Usuń</button><b>${esc(x.name)}</b> — ${esc(x.author)}<small>${esc(x.desc)}<br>⇩ ${Number(x.downloads)||0} • ${x.fileName?`plik: ${esc(x.fileName)}`:`link: <a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:#9c8aff">otwórz</a>`}</small></div>`).join(""):'<div class="help">Nie ma jeszcze żadnych texturepacków.</div>'}
+async function del(i){if(!confirm("Usunąć ten texturepack?"))return;const x=get(),item=x[i];x.splice(i,1);save(x);if(item?.id)await deleteFile(item.id);draw()}
+document.getElementById("pass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});if(sessionStorage.getItem("bmy_admin")==="1")showAdmin();
+</script>
+</body>
+</html>
